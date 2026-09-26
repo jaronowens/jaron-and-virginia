@@ -154,7 +154,7 @@ body {
             text-decoration: none;
             font-weight: 600;
 
-            &::hover {
+            &:hover {
                 text-decoration: underline;
             }
         }
@@ -205,6 +205,28 @@ body {
     & .eyebrow {
         text-transform: uppercase;
         letter-spacing: 1.5px;
+    }
+}
+
+.timeline {
+    border: 1px solid var(--stars);
+    font-size: 1.25rem;
+    font-family: var(--sans);
+    background-color: var(--moon);
+    color: var(--midnight);
+    border-collapse: collapse;
+        border-radius: 5px;
+    & td, & th {
+        padding: 8px 12px;
+        border: none;
+    }
+    & thead {
+        background-color: var(--midnight);
+        color: var(--moon);
+        text-align: left;
+    }
+    & tbody tr:nth-of-type(even) {
+        background-color: #F2E6CA;
     }
 }
 
