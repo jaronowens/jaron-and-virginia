@@ -1,0 +1,100 @@
+/* Starter styles for the honeymoon gallery (photos/honeymoon/).
+   Restyle freely; kept separate from styles.css. */
+
+/* Quick-nav of category links at the top */
+.category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 16px 0 24px;
+}
+
+.gallery-message {
+    text-align: center;
+    margin: 24px 0;
+}
+
+.gallery-category {
+    margin-bottom: 40px;
+}
+
+/* Grid: wrapping rows of fixed height; each item's width follows the image aspect ratio */
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.gallery-item {
+    position: relative; /* anchor for badges */
+    display: block;
+    height: 200px;
+    flex: 0 0 auto;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    display: block;
+    height: 100%;
+    width: auto;
+    min-width: 100%;
+    object-fit: cover;
+}
+
+/* Horizontal panoramas are allowed to be much wider */
+.gallery-item.is-pano-h {
+    max-width: 100%;
+}
+
+/* Vertical panoramas: narrow strip, same row height */
+.gallery-item.is-pano-v {
+    max-width: 200px;
+}
+
+/* Featured items: the owner will style this (no size change for now) */
+.gallery-item.is-featured {
+}
+
+/* Panorama badge, bottom-right */
+.badge-pano {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    display: flex;
+    padding: 3px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+}
+
+/* Play badge, centered with translucent circle */
+.badge-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+}
+
+.badge-play svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Narrow screens: shorter rows */
+@media (max-width: 600px) {
+    .gallery-item {
+        height: 130px;
+    }
+
+    .gallery-item.is-pano-v {
+        max-width: 130px;
+    }
+}

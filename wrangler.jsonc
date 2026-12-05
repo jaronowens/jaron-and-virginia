@@ -1,0 +1,22 @@
+{
+  // Must match the existing Worker's name in the Cloudflare dashboard,
+  // otherwise a new Worker is created on deploy.
+  "name": "jaron-and-virginia",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // The whole repo is the static site. Files that must not be served
+    // (worker code, scripts, specs, raw photos, config) are listed in .assetsignore.
+    "directory": ".",
+    "binding": "ASSETS",
+    // Only /api/* reaches the Worker script; everything else is served
+    // straight from static assets.
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    // KV namespace "j-v-photogallery": editable photo fields (caption, category, featured).
+    { "binding": "PHOTOS_KV", "id": "5cab0b96d1d04908b5669a8f2a326c36" }
+  ]
+  // Secret EDIT_PIN is set in the dashboard (Worker > Settings > Variables and Secrets)
+  // or with `npx wrangler secret put EDIT_PIN`. Locally it comes from .dev.vars.
+}

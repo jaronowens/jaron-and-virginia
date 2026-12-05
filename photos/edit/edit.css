@@ -1,0 +1,142 @@
+/* Functional styles for the photo edit page. Intentionally minimal and neutral. */
+
+/* PIN modal */
+.pin-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.pin-modal[hidden] {
+    display: none;
+}
+
+.pin-dialog {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 6px;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-error {
+    color: #b00020;
+    margin: 0;
+    min-height: 1.2em;
+}
+
+/* Filter bar */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.filter-bar button.is-active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Form cards */
+.photo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.photo-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.photo-form[hidden] {
+    display: none;
+}
+
+.photo-form.is-editing {
+    border-color: #333;
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.photo-form.is-saving {
+    opacity: 0.6;
+}
+
+.photo-media {
+    position: relative;
+    flex: 0 0 200px;
+}
+
+.photo-media img {
+    display: block;
+    max-width: 200px;
+    max-height: 200px;
+    height: auto;
+}
+
+.photo-badges {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    display: flex;
+    gap: 4px;
+}
+
+.badge {
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    border-radius: 3px;
+}
+
+.photo-fields {
+    flex: 1 1 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.photo-meta {
+    font-size: 0.8rem;
+    color: #666;
+    word-break: break-all;
+}
+
+.photo-fields textarea {
+    width: 100%;
+    min-height: 5em;
+    box-sizing: border-box;
+}
+
+.char-count {
+    font-size: 0.8rem;
+    color: #666;
+    text-align: right;
+}
+
+.photo-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.photo-status {
+    font-size: 0.9rem;
+    min-height: 1.2em;
+}
+
+.photo-status.is-error {
+    color: #b00020;
+}

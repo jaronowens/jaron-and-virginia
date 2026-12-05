@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Edit Photos | The Wedding of Jaron and Virginia</title>
+    <link type="text/css" rel="stylesheet" href="../../css/styles.css" media="all">
+    <link type="text/css" rel="stylesheet" href="edit.css" media="all">
+</head>
+
+<body class="homepage">
+    <div class="call-to-action">
+        <div class="wrap">
+            <h2>Edit Photos | The Wedding of Jaron and Virginia</h2>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <main>
+            <a href="/">Back to main</a>
+
+            <nav id="filter-bar" class="filter-bar" aria-label="Filter photos"></nav>
+            <p id="page-status" class="page-status" role="status" aria-live="polite"></p>
+
+            <div id="photo-list" class="photo-list"></div>
+        </main>
+    </div>
+
+    <!-- PIN gate -->
+    <div id="pin-modal" class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+        <form id="pin-form" class="pin-dialog" autocomplete="off">
+            <h3 id="pin-title">Enter PIN</h3>
+            <label for="pin-input">PIN</label>
+            <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" required>
+            <p id="pin-error" class="form-error" role="alert"></p>
+            <button type="submit">Unlock</button>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="edit.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+# Files in the repo that must never be served as static assets.
+# Syntax follows .gitignore.
+worker/
+scripts/
+photos/spec/
+photos/raw/
+wrangler.jsonc
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.wrangler/
+.git/
+.claude/
+.gitignore
+.assetsignore
+node_modules/
