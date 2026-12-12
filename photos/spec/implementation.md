@@ -59,10 +59,15 @@ Python 3.10 with Pillow 12.3 (both already installed) and ffmpeg/ffprobe for vid
 ```json
 {
   "cameraOffsets": { "<EXIF Model>": "-04:00" },
+  "cameraShift": { "CS-V201": "+193d" },
   "files": { "<id>": { "date": "2026-10-02T09:15:00-07:00", "panorama": 2 } }
 }
 ```
-This is where the digital camera's EST problem gets fixed once its photos arrive.
+- **`cameraOffsets`:** the timezone to assume for a camera model whose EXIF has no offset. It only sets the timezone and does not move the clock time.
+- **`cameraShift`:** a fixed correction added to a camera model's EXIF clock time before the timezone is applied, for a camera whose clock was set wrong. The format is a sign followed by any of `d`, `h`, `m` and `s` in that order (e.g. `+193d`, `-1h30m`). Models match the EXIF `Model` tag.
+- **`files`:** per-photo overrides, which take precedence over both.
+
+**Digital camera (CampSnap CS-V201, `DSCF*.JPG`):** its date was set about six months behind, and its time of day is local Pacific time, not Eastern as first assumed. DSCF0002 reads 2026-03-19 12:08, but it was taken next to `PXL_20260928_192934524` (2026-09-28 12:29 -07:00). That gives a shift of `+193d`. No `cameraOffsets` entry is needed because the default `-07:00` is correct.
 
 ### 1.5 Output: `photos/photo-data.json`
 ```json
@@ -225,7 +230,7 @@ Order: A ∥ B, then C ∥ D, then E. Deploy (§2.4) happens after E, with you.
 
 ## 8. Still open (non-blocking)
 - The existing Worker's **name** and the **KV namespace ID**, needed before the first deploy, not before building.
-- The **digital camera timezone**, to revisit when its photos arrive (handled through `media-overrides.json`).
+- The **digital camera timezone**: resolved. Its clock was on local time but its date was 193 days behind, which is fixed with `cameraShift` in `media-overrides.json` (see §1.4).
 - **Keep or delete** the `MP(1)` duplicate.
 - **Workers free or paid plan:** this decides whether the 60s gallery cache is necessary or just nice to have.
 - The spec's unfinished sentence in the `category` bullet ("By the time the data is filled in, …").

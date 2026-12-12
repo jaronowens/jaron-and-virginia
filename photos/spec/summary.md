@@ -55,7 +55,7 @@ Built 2026-12-05 from `implementation.md`, with Opus 5.5 coordinating five subag
 4. Commit and push. The KV ID is already in `wrangler.jsonc`.
 
 ## Open items
-- **Digital camera timezone:** fix it with `cameraOffsets` in `scripts/media-overrides.json` when those photos arrive, then re-run the script.
+- **Digital camera date (resolved):** the CampSnap CS-V201's clock was on local time but its date was 193 days behind. `build_media.py` now supports `cameraShift` in `scripts/media-overrides.json`, set to `{"CS-V201": "+193d"}`, and the build has been re-run.
 - **`PXL_20261004_043719848.MP(1)` duplicate:** both copies are currently kept.
 - **When more photos are uploaded:** run `python scripts/build_media.py --ffmpeg-dir "<ffmpeg bin>"`, or no flag once ffmpeg is on PATH. Captions in KV are not affected.
 - **Browser test script:** kept outside the repo at `C:\Users\thund\AppData\Local\Temp\claude\s\933301832724\scratchpad\e2e\test.js`. It can be lost on reboot.

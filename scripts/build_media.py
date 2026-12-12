@@ -36,6 +36,15 @@ def parse_offset(s):
     return timezone(d if m[1] == "+" else -d)
 
 
+def parse_shift(s):
+    """Clock correction like '+193d', '-1h30m', '+2d4h10m5s'."""
+    m = re.fullmatch(r"([+-])(?:(\d+)d)?(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?", s.strip())
+    if not m or not any(m.group(i) for i in range(2, 6)):
+        raise ValueError("bad shift " + s)
+    d = timedelta(days=int(m[2] or 0), hours=int(m[3] or 0), minutes=int(m[4] or 0), seconds=int(m[5] or 0))
+    return d if m[1] == "+" else -d
+
+
 def iso(dt):
     s = dt.isoformat(timespec="seconds")
     return s
@@ -69,7 +78,7 @@ def out_dims(path):
 
 
 # ---------- dates ----------
-def exif_date(exif, model_offsets):
+def exif_date(exif, model_offsets, model_shifts=None):
     ifd = exif.get_ifd(0x8769)
     raw = ifd.get(0x9003) or exif.get(0x0132)
     if not raw:
@@ -78,11 +87,13 @@ def exif_date(exif, model_offsets):
         naive = datetime.strptime(str(raw).strip(), "%Y:%m:%d %H:%M:%S")
     except ValueError:
         return None
+    model = str(exif.get(0x0110) or "").strip().strip("\x00")
+    if model_shifts and model in model_shifts:
+        naive += parse_shift(model_shifts[model])
     off = ifd.get(0x9011)
     if off and re.fullmatch(r"[+-]\d{2}:\d{2}", str(off).strip()):
         tz = parse_offset(str(off))
     else:
-        model = str(exif.get(0x0110) or "").strip().strip("\x00")
         tz = parse_offset(model_offsets.get(model, DEFAULT_OFFSET))
     return naive.replace(tzinfo=tz)
 
@@ -111,7 +122,7 @@ def process_photo(src, pid, force, pano_override):
         icc = im0.info.get("icc_profile")
         im = ImageOps.exif_transpose(im0)
         im.load()
-    date = exif_date(exif, process_photo.offsets)
+    date = exif_date(exif, process_photo.offsets, process_photo.shifts)
     if im.mode != "RGB":
         im = im.convert("RGB")
     w, h = im.size
@@ -247,10 +258,11 @@ def main():
     ap.add_argument("--ffmpeg-dir", default=os.environ.get("FFMPEG_DIR"))
     args = ap.parse_args()
 
-    ov = {"cameraOffsets": {}, "files": {}}
+    ov = {"cameraOffsets": {}, "cameraShift": {}, "files": {}}
     if OVERRIDES.exists():
         ov.update(json.loads(OVERRIDES.read_text(encoding="utf-8")))
     process_photo.offsets = ov.get("cameraOffsets", {})
+    process_photo.shifts = ov.get("cameraShift", {})
     IMG.mkdir(parents=True, exist_ok=True)
     THUMBS.mkdir(parents=True, exist_ok=True)
     ffmpeg = find_tool("ffmpeg", args.ffmpeg_dir)
